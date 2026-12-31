@@ -1,16 +1,251 @@
 ---
+import '../styles/global.css';
+
+// ここを実際のURL・団体名に書き換えてください
+const ORG_NAME = "大分県選挙支援ボランティアの会";
+const VOLUNTEER_FORM_URL = "#volunteer-form";
+const DONATION_URL = "#donation";
+const CANDIDATE_FORM_URL = "#candidate-form";
+const PLAYBOOK_URL = "https://masanobukojo.github.io/election-playbook/";
+const FEEDBACK_FORM_URL = "#feedback";
+const GITHUB_URL = "https://github.com/MasanobuKojo/election-playbook";
+
+const elections = [
+  {
+    date: "2027年4月11日 投開票",
+    name: "統一地方選挙 前半戦（大分県知事選・県議選）",
+    detail: "知事告示: 3/25 ／ 県議告示: 4/2"
+  },
+  {
+    date: "2027年4月25日 投開票",
+    name: "統一地方選挙 後半戦（市町村長・市町村議選）",
+    detail: "告示: 4/18・4/20"
+  },
+  {
+    date: "2027年2月7日 投開票（条件付き）",
+    name: "【追加検討】九重町議会議員選挙",
+    detail: "説明会: 1/15 ／ 告示: 2/2 ※無投票の見込みがある場合は対象に追加"
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="ja" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{ORG_NAME} | 「利益代表の選挙」から「個人と政策本位の選挙」へ</title>
+    <meta name="description" content="完全中立の選挙実務支援団体。ポスター貼付等の「公民館拠点モデル」で立候補の壁を下げ、誰もが政策と対話だけで挑戦できる環境をつくります。" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#" class="font-bold tracking-tight text-slate-900">{ORG_NAME}</a>
+        <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+          <a href="#vision" class="hover:text-teal-700">理念・目的</a>
+          <a href="#model" class="hover:text-teal-700">公民館拠点モデル</a>
+          <a href="#schedule" class="hover:text-teal-700">対象選挙</a>
+          <a href="#join" class="hover:text-teal-700">参加・寄付・陣営</a>
+          <a href={PLAYBOOK_URL} target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 hover:bg-slate-100">
+            プレイブック
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. ヒーローセクション -->
+      <section class="relative overflow-hidden bg-slate-900 text-white">
+        <div class="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-28">
+          <p class="mb-4 inline-block rounded-full border border-teal-400/40 bg-teal-500/10 px-4 py-1 text-xs font-semibold tracking-wide text-teal-200">
+            完全中立・政治資金規正法に基づく「その他の政治団体」
+          </p>
+          <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            「利益代表の選挙」から、<br class="hidden sm:inline" />
+            <span class="text-teal-300">「個人と政策本位の選挙」</span>へ。
+          </h1>
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            ポスター貼付などの「公民館拠点モデル」で、立候補に立ちはだかる人手・資金・実務の壁を下げる。
+            特定の政党や候補者を支援しない、開かれた選挙実務インフラです。
+          </p>
+          <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+            <a href={VOLUNTEER_FORM_URL} class="rounded-xl bg-teal-500 px-7 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-teal-400">
+              ボランティア登録（無料）
+            </a>
+            <a href={DONATION_URL} class="rounded-xl border border-slate-500 bg-slate-800/80 px-7 py-3.5 text-sm font-bold text-white transition hover:bg-slate-700">
+              活動へ寄付する
+            </a>
+            <a href={CANDIDATE_FORM_URL} class="rounded-xl border border-teal-400/50 px-7 py-3.5 text-sm font-bold text-teal-200 transition hover:bg-teal-500/10">
+              立候補予定陣営の方へ
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 理念・問題提起セクション -->
+      <section id="vision" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <div class="mx-auto max-w-3xl text-center">
+          <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">なぜ、今この仕組みが必要なのか</h2>
+          <p class="mt-4 leading-relaxed text-slate-600">
+            現代の県民は一人ひとりが多様な立場や課題を持っています。これからの議員に求められるのは「特定団体の利益代表」ではなく、
+            <strong>さまざまな県民を想定し、政策をチェック・立案する専門職</strong>です。
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <!-- 左：本来求めるもの -->
+          <div class="rounded-2xl border border-teal-200 bg-teal-50/60 p-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Ideally</p>
+            <h3 class="mt-1 text-xl font-bold text-slate-900">本来、政治家に求める資質</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
+              <li>・地域の課題を発見し、解決策を考え抜く<strong>政策立案力</strong></li>
+              <li>・異なる立場の人とも議論し、丁寧に伝える<strong>対話力・説明責任</strong></li>
+              <li>・公平性と透明性を守り続ける<strong>誠実さと倫理観</strong></li>
+              <li>・経歴や問題意識に基づいた、<strong>個人としての専門性</strong></li>
+            </ul>
+          </div>
+
+          <!-- 右：出馬の障害 -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Barrier</p>
+            <h3 class="mt-1 text-xl font-bold text-slate-900">資質とは無関係な「出馬の障害」</h3>
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
+              <li>・告示日に一斉にポスターを貼る<strong>人手・組織力</strong></li>
+              <li>・外注費・郵送費などの<strong>高額な初期コスト</strong></li>
+              <li>・届出や収支報告などの<strong>複雑な事務ノウハウ</strong></li>
+              <li>・既存の地縁や後援会という<strong>「利益代表型」の看板</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3段階の政策パッケージ -->
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <span class="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">STEP 1</span>
+            <h4 class="mt-3 font-bold text-slate-900">現場の実務改革（今すぐ）</h4>
+            <p class="mt-2 text-sm text-slate-600">完全中立のボランティア網で、現行ルールの下でも「個人の能力で挑める現実」をつくる。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <span class="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">STEP 2</span>
+            <h4 class="mt-3 font-bold text-slate-900">選挙制度の議論（ルール）</h4>
+            <p class="mt-2 text-sm text-slate-600">細かな地域割りだけでなく、全県一区など個人の専門性・政策で選ばれやすい制度を提起する。</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-6">
+            <span class="inline-block rounded-md bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">STEP 3</span>
+            <h4 class="mt-3 font-bold text-slate-900">実務のオープンソース化</h4>
+            <p class="mt-2 text-sm text-slate-600">届出・規約・合意書・CSVなどの全ノウハウを公開し、誰でも参加・検証できる選挙へ開く。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 公民館拠点モデル -->
+      <section id="model" class="border-y border-slate-200 bg-white py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="mx-auto max-w-3xl text-center">
+            <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">公民館拠点モデルの特徴</h2>
+            <p class="mt-3 text-slate-600">郵送費・外注費をゼロにしながら、安全かつ中立に運用する4つの仕組み。</p>
+          </div>
+          <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl bg-slate-50 p-6">
+              <div class="text-2xl">📍</div>
+              <h3 class="mt-3 font-bold text-slate-900">1人1〜3ヶ所だけ</h3>
+              <p class="mt-2 text-sm text-slate-600">自宅や生活圏の近くを担当する分散型。無理なく短時間で貼付を完了できます。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 p-6">
+              <div class="text-2xl">💴</div>
+              <h3 class="mt-3 font-bold text-slate-900">郵送・外注費ゼロ</h3>
+              <p class="mt-2 text-sm text-slate-600">各地域の公民館等を手渡し・回収拠点とし、無料ツールだけで運用コストを最小化。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 p-6">
+              <div class="text-2xl">⚖️</div>
+              <h3 class="mt-3 font-bold text-slate-900">完全中立・公平</h3>
+              <p class="mt-2 text-sm text-slate-600">全候補者に同一条件でご案内。合意が1陣営のみの場合も機会平等として実施します。</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 p-6">
+              <div class="text-2xl">🔒</div>
+              <h3 class="mt-3 font-bold text-slate-900">匿名参加・法令遵守</h3>
+              <p class="mt-2 text-sm text-slate-600">「その他の政治団体」として届出し、LINE等で本名を陣営に渡さず参加できます。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 対象選挙スケジュール -->
+      <section id="schedule" class="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+        <div class="text-center">
+          <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">2027年 対象選挙スケジュール（予定）</h2>
+          <p class="mt-3 text-sm text-slate-600">
+  2027年春の統一地方選挙を主対象として活動します。なお、九重町議会議員選挙については立候補予定状況を踏まえ、無投票になりそうな場合は対象に追加します。
+</p>
+        </div>
+        <div class="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          {elections.map((e) => (
+            <div class="flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-center">
+              <div>
+                <p class="text-xs font-semibold text-teal-700">{e.date}</p>
+                <p class="text-base font-bold text-slate-900">{e.name}</p>
+              </div>
+              <p class="text-sm text-slate-600">{e.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. 募集・アクション -->
+      <section id="join" class="bg-slate-900 py-20 text-white">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <h2 class="text-center text-2xl font-bold sm:text-3xl">参加・応援のご案内</h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <div id="volunteer-form" class="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-800/70 p-7">
+              <div>
+                <h3 class="text-lg font-bold text-teal-300">① ボランティア登録</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  無償・ニックネーム参加可。特定の候補者を応援する活動ではないため、政治信条にかかわらずご参加いただけます。
+                </p>
+              </div>
+              <a href={VOLUNTEER_FORM_URL} class="mt-6 block rounded-lg bg-teal-500 py-2.5 text-center text-sm font-bold text-slate-950 hover:bg-teal-400">
+                登録フォームへ
+              </a>
+            </div>
+            <div id="donation" class="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-800/70 p-7">
+              <div>
+                <h3 class="text-lg font-bold text-teal-300">② 活動へ寄付する</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  クリアファイル・印刷代等の実費に充当します。政治資金規正法に基づき、日本国籍を有する成人個人のみ対象です。
+                </p>
+              </div>
+              <a href={DONATION_URL} class="mt-6 block rounded-lg border border-slate-500 py-2.5 text-center text-sm font-bold text-white hover:bg-slate-700">
+                寄付の案内を見る
+              </a>
+            </div>
+            <div id="candidate-form" class="flex flex-col justify-between rounded-2xl border border-slate-700 bg-slate-800/70 p-7">
+              <div>
+                <h3 class="text-lg font-bold text-teal-300">③ 立候補予定陣営の方</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                  本支援の利用をご希望の陣営は、支援合意書の内容をご確認のうえお問い合わせください。
+                </p>
+              </div>
+              <a href={CANDIDATE_FORM_URL} class="mt-6 block rounded-lg border border-teal-400/60 py-2.5 text-center text-sm font-bold text-teal-200 hover:bg-teal-500/10">
+                お問い合わせフォームへ
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-200 bg-white py-10 text-sm text-slate-600">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+        <p class="font-medium text-slate-800">{ORG_NAME}</p>
+        <div class="flex flex-wrap justify-center gap-6">
+          <a href={PLAYBOOK_URL} target="_blank" rel="noopener noreferrer" class="hover:text-teal-700">プレイブック（実務資料）</a>
+          <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" class="hover:text-teal-700">改善要望フォーム</a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="hover:text-teal-700">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
